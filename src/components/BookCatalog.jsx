@@ -20,7 +20,7 @@ const BookCatalog = () => {
         
         console.log('API Response:', JSON.stringify(data)); // helps me know how to call the api data
         // only need two books for now - can manipulate the slice data of the variable to increase the books - hopefully
-        let booksW = data.slice(0, 10);
+        let booksW = data.slice(0, 0);
         
         const processedBooks = booksW.map((bookData, index) => {
           return {
@@ -78,6 +78,12 @@ const BookCatalog = () => {
     setIsModalOpen(false);
   };
 
+  const handleDeleteSelected = () => {
+    if (!selectedBookId) return;
+    setBooks(prev => prev.filter(b => b.id !== selectedBookId));
+    setSelectedBookId(null);
+  };
+
   if (loading) {
     return (
       <div className="book-catalog">
@@ -108,6 +114,8 @@ const BookCatalog = () => {
       <div className="catalog-layout">
         <div className="add-button-column">
           <button className='add-button' onClick={handleOpenModal}>New</button>
+          <button className='edit-button' onClick={() => { /* edit no-op for now */ }}>EDIT</button>
+          <button className='delete-button' onClick={handleDeleteSelected}>DELETE</button>
         </div>
         <div className="books-grid">
           {books.map((book) => (
@@ -115,7 +123,6 @@ const BookCatalog = () => {
               key={book.id}
               book={book}
               onLearnMore={handleLearnMore}
-              onRemove={handleRemoveBook}
               isSelected={selectedBookId === book.id}
               onSelect={handleBookSelect}
             />
@@ -128,7 +135,23 @@ const BookCatalog = () => {
       <AddBookModal 
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        onAddBook={() => {}} // Placeholder for future implementation
+        onAddBook={(formData) => {
+          const newBook = {
+            id: `book-${Date.now()}`,
+            title: formData.title || 'Untitled',
+            subtitle: '',
+            coverImage: '',
+            price: '',
+            isbn: '',
+            url: '',
+            author: formData.author,
+            publisher: formData.publisher,
+            publicationYear: formData.publicationYear,
+            language: formData.language,
+            pages: formData.pages
+          };
+          setBooks(prev => [newBook, ...prev]);
+        }}
       />
     </div>
   );

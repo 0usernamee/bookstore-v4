@@ -1,14 +1,9 @@
 import React from 'react';
 import './BookCard.css';
 
-const BookCard = ({ book, onLearnMore, onRemove, isSelected, onSelect }) => {
+const BookCard = ({ book, onLearnMore, isSelected, onSelect }) => {
   const handleCardClick = () => {
     onSelect(book.id);
-  };
-
-  const handleRemoveClick = (e) => {
-    e.stopPropagation(); // Prevent card selection when clicking remove
-    onRemove(book.id);
   };
 
   return (
@@ -16,13 +11,6 @@ const BookCard = ({ book, onLearnMore, onRemove, isSelected, onSelect }) => {
       className={`book-card ${isSelected ? 'selected' : ''}`}
       onClick={handleCardClick}
     >
-      <button 
-        className="remove-btn-top"
-        onClick={handleRemoveClick}
-        title="Remove book"
-      >
-        remove
-      </button>
       <div className="book-cover">
         {book.coverImage ? (
           <img 

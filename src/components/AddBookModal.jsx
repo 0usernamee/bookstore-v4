@@ -21,8 +21,8 @@ const AddBookModal = ({ isOpen, onClose, onAddBook }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // For now, just close the modal as requested
-    // In the future, this would call onAddBook(formData)
+    // Add the book using the provided form data
+    onAddBook(formData);
     onClose();
     // Reset form
     setFormData({
@@ -64,7 +64,6 @@ const AddBookModal = ({ isOpen, onClose, onAddBook }) => {
               value={formData.title}
               onChange={handleInputChange}
               placeholder="book title..."
-              required
             />
           </div>
           
@@ -77,7 +76,6 @@ const AddBookModal = ({ isOpen, onClose, onAddBook }) => {
               value={formData.author}
               onChange={handleInputChange}
               placeholder="Author"
-              required
             />
           </div>
           
@@ -90,21 +88,17 @@ const AddBookModal = ({ isOpen, onClose, onAddBook }) => {
               value={formData.publisher}
               onChange={handleInputChange}
               placeholder="Publisher"
-              required
             />
           </div>
           
           <div className="form-row">
             <label htmlFor="publicationYear">Publication Year</label>
             <input
-              type="number"
+              type="text"
               id="publicationYear"
               name="publicationYear"
               value={formData.publicationYear}
               onChange={handleInputChange}
-              min="1000"
-              max="2024"
-              required
             />
           </div>
           
@@ -117,20 +111,17 @@ const AddBookModal = ({ isOpen, onClose, onAddBook }) => {
               value={formData.language}
               onChange={handleInputChange}
               placeholder="Language"
-              required
             />
           </div>
           
           <div className="form-row">
             <label htmlFor="pages">Pages</label>
             <input
-              type="number"
+              type="text"
               id="pages"
               name="pages"
               value={formData.pages}
               onChange={handleInputChange}
-              min="1"
-              required
             />
           </div>
           

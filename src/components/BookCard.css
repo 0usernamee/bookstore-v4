@@ -6,7 +6,9 @@
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease, background-color 0.2s ease;
-  max-width: 250px;
+  width: 240px; /* lock width so user-entered text doesn't resize cards */
+  min-width: 240px;
+  max-width: 240px;
   margin: 0 auto;
   cursor: pointer;
   border: 2px solid transparent;
@@ -27,7 +29,7 @@
 
 .book-cover {
   position: relative;
-  height: 280px;
+  height: 280px; /* fixed cover height */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,6 +49,7 @@
   text-align: center;
   color: white;
   width: 100%;
+  overflow: hidden;
 }
 
 .book-title {
@@ -54,6 +57,10 @@
   font-weight: bold;
   margin: 0 0 8px 0;
   line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* clamp long titles */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .book-subtitle {
@@ -78,6 +85,11 @@
 .book-info {
   background: #dcdcdc;
   text-align: center;
+  padding: 8px;
+  height: 100px; /* fixed info area height to lock total card size */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .book-price {
